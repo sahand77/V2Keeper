@@ -1,0 +1,25 @@
+[Unit]
+Description=V2Keeper shared HTTP and SOCKS proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-/etc/v2keeper.env
+ExecStart=/usr/bin/python3 /opt/v2keeper/v2keeper.py
+Restart=on-failure
+RestartSec=5
+DynamicUser=yes
+StateDirectory=v2keeper
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+KillMode=mixed
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
